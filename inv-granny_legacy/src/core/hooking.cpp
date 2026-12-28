@@ -17,12 +17,10 @@
 #include "../../includes/and64inlinehook/And64InlineHook.hpp"
 
 static bool _tInitted{};
-static bool _fInitted{};
 
 decltype(INV::Hooking::o::Engine::GetTouchCount) INV::Hooking::o::Engine::GetTouchCount = NULL;
 decltype(INV::Hooking::o::Engine::rayCast)       INV::Hooking::o::Engine::rayCast = NULL;
 decltype(INV::Hooking::o::Engine::onPostRender)  INV::Hooking::o::Engine::onPostRender = NULL;
-decltype(INV::Hooking::o::Engine::GetFrameCount) INV::Hooking::o::Engine::GetFrameCount = NULL;
 
 decltype(INV::Hooking::o::Game::BackdoorManageUpdate) INV::Hooking::o::Game::BackdoorManageUpdate = NULL;
 decltype(INV::Hooking::o::Game::HandLateUpdate) INV::Hooking::o::Game::HandLateUpdate = NULL;
@@ -62,7 +60,6 @@ void INV::Hooking::Init() {
 }
 
 void INV::Hooking::Engine::Init() {
-    *(void**)(offsets::libs::lpIl2CppBase + offsets::il2cpp::frames) = (void*)&INV::Hooking::Engine::GetFrameCount;
     *(void**)(offsets::libs::lpIl2CppBase + offsets::il2cpp::touches) = (void*)&INV::Hooking::Engine::GetTouchCount;
 }
 
@@ -106,38 +103,6 @@ void INV::Hooking::Game::LateUpdate(void* _this) noexcept {
     INV::Features::LateUpdate(_this);
 
     o::Game::HandLateUpdate(_this);
-}
-
-int32_t INV::Hooking::Engine::GetFrameCount() {
-    //LOGI("ssssssssssssssssssssssssssssssssssssss");
-
-    //LOGI("check");
-
-    char tname[16]{};
-    prctl(PR_GET_NAME, tname);
-    static int n = 0;
-    if (n++ % 300 == 0) LOGI("GetFrameCount thread = %s", tname);
-
-    if (!o::Engine::GetFrameCount)
-        o::Engine::GetFrameCount = (int32_t(*)())il2cpp::resolve_icall(oxorany("UnityEngine.Time::get_frameCount()"));
-    if (!o::Engine::GetFrameCount)
-        LOGI("s=nullptr");
-
-    if (!_fInitted) {
-        INV::GameEntry();
-
-        _fInitted = true;
-    }
-
-    static int c;
-    if (c < 5000)
-        c++;
-
-    if (c == 5000) {
-        INV::Render::HandleInput();
-    }
-
-    return o::Engine::GetFrameCount();
 }
 
 int32_t INV::Hooking::Engine::GetTouchCount() noexcept {

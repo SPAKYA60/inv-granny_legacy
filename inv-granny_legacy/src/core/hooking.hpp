@@ -13,7 +13,6 @@ namespace INV::Hooking {
 
 	namespace o {
 		namespace Engine {
-			extern int32_t(*GetFrameCount)();
 			extern int32_t(*GetTouchCount)();
 			extern bool (*rayCast)(void*& scene, CRay& ray, float maxDistance, CRayCastHit& hit, int32_t layer, uint8_t trigger);
 			extern void (*onPostRender)();
@@ -29,7 +28,6 @@ namespace INV::Hooking {
 		void Init();
 		void InitRender();
 
-		int32_t GetFrameCount();
 		int32_t GetTouchCount() noexcept;
 		bool rayCast(void*& scene, CRay& ray, float maxDistance, CRayCastHit& hit, int32_t layer, uint8_t trigger) noexcept;
 		void onPostRender() noexcept;
