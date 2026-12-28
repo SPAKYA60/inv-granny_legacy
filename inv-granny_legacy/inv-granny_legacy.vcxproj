@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Android-arm64-v8a">
+      <Configuration>Debug</Configuration>
+      <Platform>Android-arm64-v8a</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Android-arm64-v8a">
+      <Configuration>Release</Configuration>
+      <Platform>Android-arm64-v8a</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{92324e31-57c8-43b5-b07c-739ce943f7e4}</ProjectGuid>
+    <RootNamespace>invgrannylegacy</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Android-arm64-v8a'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Android-arm64-v8a'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <AndroidMinSdkVersion>29</AndroidMinSdkVersion>
+    <CppLanguageStandard>gnupp17</CppLanguageStandard>
+    <AndroidNdkVersion>30.0.14904198-beta1</AndroidNdkVersion>
+    <UseOfStl>cpp_static</UseOfStl>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Android-arm64-v8a'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Android-arm64-v8a'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Android-arm64-v8a'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Android-arm64-v8a'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;INVGRANNYLEGACY_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ClangDebugInformationFormat>None</ClangDebugInformationFormat>
+      <AdditionalOptions>-Wno-error=format-security -fvisibility=hidden -fvisibility-inlines-hidden %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>-llog;-lGLESv3;-landroid;%(AdditionalDependencies)</AdditionalDependencies>
+      <LibraryDependencies>GLESv3;EGL;%(LibraryDependencies)</LibraryDependencies>
+      <AdditionalOptions>-Wl,-s -Wl,--strip-all -Wl,--exclude-libs,ALL %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="includes\and64inlinehook\And64InlineHook.cpp" />
+    <ClCompile Include="includes\imgui\imgui.cpp" />
+    <ClCompile Include="includes\imgui\imgui_demo.cpp" />
+    <ClCompile Include="includes\imgui\imgui_draw.cpp" />
+    <ClCompile Include="includes\imgui\imgui_impl_android.cpp" />
+    <ClCompile Include="includes\imgui\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="includes\imgui\imgui_tables.cpp" />
+    <ClCompile Include="includes\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="src\core\config.cpp" />
+    <ClCompile Include="src\core\globals.cpp" />
+    <ClCompile Include="src\core\hooking.cpp" />
+    <ClCompile Include="src\core\ui\input.cpp" />
+    <ClCompile Include="src\core\ui\menu.cpp" />
+    <ClCompile Include="src\core\ui\pages.cpp" />
+    <ClCompile Include="src\core\ui\render.cpp" />
+    <ClCompile Include="src\features\features.cpp" />
+    <ClCompile Include="src\features\misc\item_giver.cpp" />
+    <ClCompile Include="src\features\visuals\aspect_ratio.cpp" />
+    <ClCompile Include="src\features\misc\noclip.cpp" />
+    <ClCompile Include="src\features\misc\money.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\sdk\granny\enemy.cpp" />
+    <ClCompile Include="src\sdk\granny\inventory.cpp" />
+    <ClCompile Include="src\sdk\granny\pickray.cpp" />
+    <ClCompile Include="src\sdk\granny\player.cpp" />
+    <ClCompile Include="src\sdk\granny\seedmanager.cpp" />
+    <ClCompile Include="src\sdk\il2cpp\il2cpp-api.cpp" />
+    <ClCompile Include="src\sdk\memory\memory.cpp" />
+    <ClCompile Include="src\sdk\unity\animator.cpp" />
+    <ClCompile Include="src\sdk\unity\assetbundle.cpp" />
+    <ClCompile Include="src\sdk\unity\behaviour.cpp" />
+    <ClCompile Include="src\sdk\unity\camera.cpp" />
+    <ClCompile Include="src\sdk\unity\charactercontroller.cpp" />
+    <ClCompile Include="src\sdk\unity\collider.cpp" />
+    <ClCompile Include="src\sdk\unity\animation.cpp" />
+    <ClCompile Include="src\sdk\unity\common\delegate.cpp" />
+    <ClCompile Include="src\sdk\unity\common\ray.cpp" />
+    <ClCompile Include="src\sdk\unity\common\string.cpp" />
+    <ClCompile Include="src\sdk\unity\common\touch.cpp" />
+    <ClCompile Include="src\sdk\unity\common\type.cpp" />
+    <ClCompile Include="src\sdk\unity\component.cpp" />
+    <ClCompile Include="src\sdk\unity\event.cpp" />
+    <ClCompile Include="src\sdk\unity\gameobject.cpp" />
+    <ClCompile Include="src\sdk\unity\gui.cpp" />
+    <ClCompile Include="src\sdk\unity\material.cpp" />
+    <ClCompile Include="src\sdk\unity\mesh.cpp" />
+    <ClCompile Include="src\sdk\unity\object.cpp" />
+    <ClCompile Include="src\sdk\unity\playerprefs.cpp" />
+    <ClCompile Include="src\sdk\unity\renderer.cpp" />
+    <ClCompile Include="src\sdk\unity\resource.cpp" />
+    <ClCompile Include="src\sdk\unity\rigidbody.cpp" />
+    <ClCompile Include="src\sdk\unity\screen.cpp" />
+    <ClCompile Include="src\sdk\unity\shader.cpp" />
+    <ClCompile Include="src\sdk\unity\texture.cpp" />
+    <ClCompile Include="src\sdk\unity\time.cpp" />
+    <ClCompile Include="src\sdk\unity\transform.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="includes\and64inlinehook\And64InlineHook.hpp" />
+    <ClInclude Include="includes\imgui\imconfig.h" />
+    <ClInclude Include="includes\imgui\imgui.h" />
+    <ClInclude Include="includes\imgui\imgui_impl_android.h" />
+    <ClInclude Include="includes\imgui\imgui_impl_opengl3.h" />
+    <ClInclude Include="includes\imgui\imgui_internal.h" />
+    <ClInclude Include="includes\imgui\imstb_rectpack.h" />
+    <ClInclude Include="includes\imgui\imstb_textedit.h" />
+    <ClInclude Include="includes\imgui\imstb_truetype.h" />
+    <ClInclude Include="includes\json\json.hpp" />
+    <ClInclude Include="includes\oxorany\include.h" />
+    <ClInclude Include="includes\oxorany\oxorany.h" />
+    <ClInclude Include="src\core\config.hpp" />
+    <ClInclude Include="src\core\globals.hpp" />
+    <ClInclude Include="src\core\hooking.hpp" />
+    <ClInclude Include="src\core\offsets.hpp" />
+    <ClInclude Include="src\core\ui\input.hpp" />
+    <ClInclude Include="src\core\ui\menu.hpp" />
+    <ClInclude Include="src\core\ui\pages.hpp" />
+    <ClInclude Include="src\core\ui\render.hpp" />
+    <ClInclude Include="src\core\utils.hpp" />
+    <ClInclude Include="src\features\features.hpp" />
+    <ClInclude Include="src\features\misc\item_giver.hpp" />
+    <ClInclude Include="src\features\visuals\aspect_ratio.hpp" />
+    <ClInclude Include="src\features\misc\noclip.hpp" />
+    <ClInclude Include="src\features\misc\money.hpp" />
+    <ClInclude Include="src\sdk\granny\bonecontroller.hpp" />
+    <ClInclude Include="src\sdk\granny\days.hpp" />
+    <ClInclude Include="src\sdk\granny\enemy.hpp" />
+    <ClInclude Include="src\sdk\granny\escapes.hpp" />
+    <ClInclude Include="src\sdk\granny\followhand.hpp" />
+    <ClInclude Include="src\sdk\granny\inventory.hpp" />
+    <ClInclude Include="src\sdk\granny\joystick.hpp" />
+    <ClInclude Include="src\sdk\unity\common\key.hpp" />
+    <ClInclude Include="src\sdk\granny\mobile.hpp" />
+    <ClInclude Include="src\sdk\granny\pickray.hpp" />
+    <ClInclude Include="src\sdk\granny\player.hpp" />
+    <ClInclude Include="src\sdk\granny\seedmanager.hpp" />
+    <ClInclude Include="src\sdk\granny\weight.hpp" />
+    <ClInclude Include="src\sdk\il2cpp\il2cpp-api.h" />
+    <ClInclude Include="src\sdk\il2cpp\il2cpp-class.h" />
+    <ClInclude Include="src\sdk\il2cpp\il2cpp-tabledefs.h" />
+    <ClInclude Include="src\sdk\memory\memory.hpp" />
+    <ClInclude Include="src\sdk\unity\animator.hpp" />
+    <ClInclude Include="src\sdk\unity\assetbundle.hpp" />
+    <ClInclude Include="src\sdk\unity\behaviour.hpp" />
+    <ClInclude Include="src\sdk\unity\bounds.hpp" />
+    <ClInclude Include="src\sdk\unity\camera.hpp" />
+    <ClInclude Include="src\sdk\unity\charactercontroller.hpp" />
+    <ClInclude Include="src\sdk\unity\collider.hpp" />
+    <ClInclude Include="src\sdk\unity\animation.hpp" />
+    <ClInclude Include="src\sdk\unity\common\array.hpp" />
+    <ClInclude Include="src\sdk\unity\common\audio.hpp" />
+    <ClInclude Include="src\sdk\unity\common\color.hpp" />
+    <ClInclude Include="src\sdk\unity\common\delegate.hpp" />
+    <ClInclude Include="src\sdk\unity\common\dictionary.hpp" />
+    <ClInclude Include="src\sdk\unity\common\hashset.hpp" />
+    <ClInclude Include="src\sdk\unity\common\include.h" />
+    <ClInclude Include="src\sdk\unity\common\layermask.hpp" />
+    <ClInclude Include="src\sdk\unity\common\list.hpp" />
+    <ClInclude Include="src\sdk\unity\common\matrix.hpp" />
+    <ClInclude Include="src\sdk\unity\common\qangle.hpp" />
+    <ClInclude Include="src\sdk\unity\common\quaternion.hpp" />
+    <ClInclude Include="src\sdk\unity\common\queue.hpp" />
+    <ClInclude Include="src\sdk\unity\common\random.hpp" />
+    <ClInclude Include="src\sdk\unity\common\ray.hpp" />
+    <ClInclude Include="src\sdk\unity\common\rect.hpp" />
+    <ClInclude Include="src\sdk\unity\common\string.hpp" />
+    <ClInclude Include="src\sdk\unity\common\touch.hpp" />
+    <ClInclude Include="src\sdk\unity\common\type.hpp" />
+    <ClInclude Include="src\sdk\unity\common\vec2.hpp" />
+    <ClInclude Include="src\sdk\unity\common\vec3.hpp" />
+    <ClInclude Include="src\sdk\unity\component.hpp" />
+    <ClInclude Include="src\sdk\unity\event.hpp" />
+    <ClInclude Include="src\sdk\unity\gameobject.hpp" />
+    <ClInclude Include="src\sdk\unity\gui.hpp" />
+    <ClInclude Include="src\sdk\unity\include.h" />
+    <ClInclude Include="src\sdk\unity\material.hpp" />
+    <ClInclude Include="src\sdk\unity\mesh.hpp" />
+    <ClInclude Include="src\sdk\unity\object.hpp" />
+    <ClInclude Include="src\sdk\unity\particle.hpp" />
+    <ClInclude Include="src\sdk\unity\playerprefs.hpp" />
+    <ClInclude Include="src\sdk\unity\renderer.hpp" />
+    <ClInclude Include="src\sdk\unity\resources.hpp" />
+    <ClInclude Include="src\sdk\unity\rigidbody.hpp" />
+    <ClInclude Include="src\sdk\unity\screen.hpp" />
+    <ClInclude Include="src\sdk\unity\shader.hpp" />
+    <ClInclude Include="src\sdk\unity\texture.hpp" />
+    <ClInclude Include="src\sdk\unity\time.hpp" />
+    <ClInclude Include="src\sdk\unity\transform.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Android-arm64-v8a" />
+    <Platform Name="Android-x86_64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="inv-granny_legacy/inv-granny_legacy.vcxproj" Id="92324e31-57c8-43b5-b07c-739ce943f7e4">
+    <Platform Solution="Debug|Android-x86_64" Project="x64" />
+    <Platform Solution="Release|Android-x86_64" Project="Android-arm64-v8a" />
+  </Project>
+</Solution>
