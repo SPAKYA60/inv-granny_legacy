@@ -53,10 +53,6 @@ void INV::Render::onPostRender() {
     static int n = 0;
     if (n++ % 300 == 0) LOGI("render thread = %s", tname);
 
-    //HandleInput();
-
-    //INV::Render::UpdateTouch();
-
     if (!INV::Render::ImGui_initted) {
         ImGui::CreateContext();
         ImGui::GetIO().IniFilename = nullptr;
@@ -69,16 +65,6 @@ void INV::Render::onPostRender() {
     ImGuiIO& io = ImGui::GetIO();
     io.DisplaySize = ImVec2((float)w, (float)h);
     io.DeltaTime = 1.0f / 60.0f;
-
-    //float tx, ty;
-    //if (INV::Render::GetTouchState(tx, ty)) {
-    //    io.AddMousePosEvent(tx, (float)h - ty);
-    //    io.AddMouseButtonEvent(0, true);
-    //}
-    //else {
-    //    io.AddMouseButtonEvent(0, false);
-    //    io.AddMousePosEvent(-FLT_MAX, -FLT_MAX);
-    //}
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();

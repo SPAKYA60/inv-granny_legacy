@@ -7,6 +7,5 @@ namespace INV::Render {
     extern bool tdown;
 
 	void HandleInput() noexcept;
-	//void UpdateTouch();
 	bool GetTouchState(float& x, float& y);
 }
