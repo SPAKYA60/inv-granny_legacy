@@ -247,6 +247,7 @@
     <ClCompile Include="src\features\visuals\aspect_ratio.cpp" />
     <ClCompile Include="src\features\misc\noclip.cpp" />
     <ClCompile Include="src\features\misc\money.cpp" />
+    <ClCompile Include="src\features\visuals\esp.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sdk\granny\enemy.cpp" />
     <ClCompile Include="src\sdk\granny\inventory.cpp" />
@@ -311,6 +312,7 @@
     <ClInclude Include="src\features\visuals\aspect_ratio.hpp" />
     <ClInclude Include="src\features\misc\noclip.hpp" />
     <ClInclude Include="src\features\misc\money.hpp" />
+    <ClInclude Include="src\features\visuals\esp.hpp" />
     <ClInclude Include="src\sdk\granny\bonecontroller.hpp" />
     <ClInclude Include="src\sdk\granny\days.hpp" />
     <ClInclude Include="src\sdk\granny\enemy.hpp" />
