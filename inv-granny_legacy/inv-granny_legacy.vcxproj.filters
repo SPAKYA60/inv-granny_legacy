@@ -186,6 +186,9 @@
     <ClCompile Include="src\features\visuals\esp.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="src\sdk\granny\followhand.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="includes\and64inlinehook\And64InlineHook.hpp">

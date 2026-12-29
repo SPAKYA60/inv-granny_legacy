@@ -250,6 +250,7 @@
     <ClCompile Include="src\features\visuals\esp.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sdk\granny\enemy.cpp" />
+    <ClCompile Include="src\sdk\granny\followhand.cpp" />
     <ClCompile Include="src\sdk\granny\inventory.cpp" />
     <ClCompile Include="src\sdk\granny\pickray.cpp" />
     <ClCompile Include="src\sdk\granny\player.cpp" />

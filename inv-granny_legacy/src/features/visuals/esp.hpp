@@ -7,6 +7,7 @@
 class CESPItemObject {
 public:
 	CItemSeedData* pItem;
+	CGameObject* pItemGO;
 	vec3_t pos{};
 	bool render{};
 };
