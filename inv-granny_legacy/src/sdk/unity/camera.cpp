@@ -2,6 +2,8 @@
 
 #include "../il2cpp/il2cpp-api.h"
 
+#include "transform.hpp"
+
 #include "screen.hpp"
 
 float CCamera::s_fOldAspect{};
@@ -97,6 +99,23 @@ vec3_t CCamera::WorldToScreen(const vec3_t& vecOrigin) noexcept {
         -(CScreen::screen.m_iHeight / 2 * vecNormalized.y) + (vecNormalized.y + CScreen::screen.m_iHeight / 2),
         vecNormalized.z
     };
+}
+
+vec3_t CCamera::WorldToScreen_clamped(const vec3_t& vecOrigin) noexcept {
+    vec3_t ret{};
+    CCamera* pCamera = GetCurrent();
+    
+    if (pCamera != nullptr) {
+        const vec3_t vecCamera = pCamera->GetTransform()->GetPosition();
+        const vec3_t vecForward = pCamera->GetTransform()->GetPosition();
+        const vec3_t vecDelta = vecOrigin - vecCamera;
+        const float fDot = vecForward.dot(vecDelta);
+        const vec3_t vecClamped = fDot <= 0 ? vecCamera + (vecDelta - (vecForward * fDot * 1.01f)) : vecOrigin;
+
+        ret = pCamera->WorldToScreen(vecClamped);
+    }
+
+    return ret;
 }
 
 camera_clear_flags CCamera::GetFlags() const noexcept {
