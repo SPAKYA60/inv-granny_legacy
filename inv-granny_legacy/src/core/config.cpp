@@ -40,6 +40,7 @@ void CConfig::Save() {
         return;
 
     json[oxorany("visuals")][oxorany("items")][oxorany("items esp")]          = this->data.visuals.bESP_items_enabled;
+    json[oxorany("visuals")][oxorany("enemy")][oxorany("granny esp")]         = this->data.visuals.bESP_granny_enabled;
     json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio")]       = this->data.visuals.bAspectRatio;
     json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio float")] = this->data.visuals.fAspectRatio;
     
@@ -59,9 +60,10 @@ void CConfig::Load() {
     nlohmann::ordered_json json{};
     file >> json;
 
-    this->data.visuals.bESP_items_enabled = json[oxorany("visuals")][oxorany("items")][oxorany("items esp")];
-    this->data.visuals.bAspectRatio       = json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio")];
-    this->data.visuals.fAspectRatio       = json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio float")];
+    this->data.visuals.bESP_items_enabled  = json[oxorany("visuals")][oxorany("items")][oxorany("items esp")];
+    this->data.visuals.bESP_granny_enabled = json[oxorany("visuals")][oxorany("enemy")][oxorany("granny esp")];
+    this->data.visuals.bAspectRatio        = json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio")];
+    this->data.visuals.fAspectRatio        = json[oxorany("visuals")][oxorany("local")][oxorany("aspect ratio float")];
 
     this->data.misc.bNoclip = json[oxorany("misc")][oxorany("exploits")][oxorany("noclip")];
 }

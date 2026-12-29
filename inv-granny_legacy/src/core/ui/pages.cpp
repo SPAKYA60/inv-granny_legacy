@@ -121,7 +121,7 @@ void CPage::renderVisualsItemsPage() noexcept {
 }
 
 void CPage::renderVisualsEnemyPage() noexcept {
-	ImGui::Text(oxorany("enemy"));
+	ImGui::Checkbox(oxorany("enemy esp"), &INV::Config.data.visuals.bESP_granny_enabled);
 }
 
 void CPage::renderVisualsLocalPage() noexcept {

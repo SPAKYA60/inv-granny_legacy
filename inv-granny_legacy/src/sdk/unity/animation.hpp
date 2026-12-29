@@ -3,6 +3,11 @@
 #include "common/string.hpp"
 #include "behaviour.hpp"
 
+class CMotion : public CObject {
+public:
+    bool _isAnimatorMotion; // 0x18
+};
+
 class CAnimationState : public CObject {
 public:
     float GetSpeed() const noexcept;
@@ -18,4 +23,9 @@ public:
     bool IsPlaying(const char* const& szName) const noexcept;
     bool GetIsPlaying() const noexcept;
     CAnimationState* GetState(const char* const& szName) const noexcept;
+};
+
+class CAnimationClip : public CMotion {
+public:
+
 };

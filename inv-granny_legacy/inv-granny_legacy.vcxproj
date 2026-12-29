@@ -251,6 +251,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sdk\granny\enemy.cpp" />
     <ClCompile Include="src\sdk\granny\followhand.cpp" />
+    <ClCompile Include="src\sdk\granny\granny.cpp" />
     <ClCompile Include="src\sdk\granny\inventory.cpp" />
     <ClCompile Include="src\sdk\granny\pickray.cpp" />
     <ClCompile Include="src\sdk\granny\player.cpp" />
@@ -319,6 +320,8 @@
     <ClInclude Include="src\sdk\granny\enemy.hpp" />
     <ClInclude Include="src\sdk\granny\escapes.hpp" />
     <ClInclude Include="src\sdk\granny\followhand.hpp" />
+    <ClInclude Include="src\sdk\granny\grandpa.hpp" />
+    <ClInclude Include="src\sdk\granny\granny.hpp" />
     <ClInclude Include="src\sdk\granny\inventory.hpp" />
     <ClInclude Include="src\sdk\granny\joystick.hpp" />
     <ClInclude Include="src\sdk\unity\common\key.hpp" />

@@ -16,6 +16,8 @@
 #include "escapes.hpp"
 #include "inventory.hpp"
 
+class CEscapes;
+
 class CPickRay : CBaseBehaviour {
 public:
 	CGameObject* button; // 0x20

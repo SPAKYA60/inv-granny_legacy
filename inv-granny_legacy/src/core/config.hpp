@@ -13,6 +13,7 @@ public:
 			float fOriginalAspectRatio = 0;
 			float fAspectRatio = 1.f;
 			bool  bESP_items_enabled;
+			bool  bESP_granny_enabled;
 		} visuals;
 
 		struct misc_t {
