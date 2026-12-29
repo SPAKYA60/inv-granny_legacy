@@ -3,7 +3,7 @@
 #include "../il2cpp/il2cpp-api.h"
 
 CPickRay* CPickRay::GetPickRay() {
-	return (CPickRay*)CObject::FindObjectOfType(CType::Find(oxorany("PickRay, Assembly-CSharp.dll")));
+	return (CPickRay*)CObject::FindObjectOfType(CType::Find(oxorany("PickRay, Assembly-CSharp.dll")), false);
 }
 
 void CPickRay::CheckItemDropping() {

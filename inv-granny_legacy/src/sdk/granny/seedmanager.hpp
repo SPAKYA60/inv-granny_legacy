@@ -52,6 +52,8 @@ public:
 	dictionary<CString*, bool>* puzzleHasItem; // 0x70
 	dictionary<CGameObject*, void*>* originalStates; // 0x78 2: COriginalState
 
+	static CSeedManager* pSeedManager;
+
 	static CSeedManager* GetSeedManager();
 	CItemSeedData* GetItem(CString* itemName);
 	CItemSeedData* GetItem(const char* itemName);

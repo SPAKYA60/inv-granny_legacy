@@ -24,6 +24,7 @@ public:
     static Matrix4x4 s_viewMatrix;
     static Matrix4x4 s_projMatrix;
     
+    static void UpdateMatrix() noexcept;
     float GetFOV() const noexcept;
     void SetFOV(const float& fValue) noexcept;
     float GetAspect() const noexcept;

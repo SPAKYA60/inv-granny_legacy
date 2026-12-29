@@ -18,9 +18,9 @@ public:
     
     int GetInstanceID() const noexcept;
     static CObject* FindObjectFromID(const int32_t& id) noexcept;
-    static CArray<CObject*>* FindObjectsOfType(CType* type) noexcept;
+    static CArray<CObject*>* FindObjectsOfType(CType* type, bool includeInactive) noexcept;
     static CArray<CObject*>* FindObjectsByType(CType* type) noexcept;
-    static CObject* FindObjectOfType(CType* type) noexcept;
+    static CObject* FindObjectOfType(CType* type, bool includeInactive) noexcept;
     static CObject* Instantiate(CObject* orig, const vec3_t& vecOrigin, const quaternion& qRot) noexcept;
     static CObject* Instantiate(CObject* orig, const vec3_t& vecOrigin, const quaternion& qRot, CTransform* parent) noexcept;
     void Destroy() noexcept;

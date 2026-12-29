@@ -16,11 +16,11 @@ CObject* CObject::FindObjectFromID(const int32_t& id) noexcept {
     return func(id);
 }
 
-CArray<CObject*>* CObject::FindObjectsOfType(CType* type) noexcept {
-    static CArray<CObject*>*(*func)(CType*);
+CArray<CObject*>* CObject::FindObjectsOfType(CType* type, bool includeInactive) noexcept {
+    static CArray<CObject*>*(*func)(CType*, bool);
     if(func == NULL)
-        func = (decltype(func))(il2cpp::GetMethod(il2cpp::GetClass(oxorany("Object"), oxorany("UnityEngine"), oxorany("UnityEngine.CoreModule.dll")), oxorany("FindObjectsOfType"), 1)->methodPointer);
-    return func(type);
+        func = (decltype(func))(il2cpp::GetMethod(il2cpp::GetClass(oxorany("Object"), oxorany("UnityEngine"), oxorany("UnityEngine.CoreModule.dll")), oxorany("FindObjectsOfType"), 2)->methodPointer);
+    return func(type, includeInactive);
 }
 
 CArray<CObject*>* CObject::FindObjectsByType(CType* type) noexcept {
@@ -30,8 +30,8 @@ CArray<CObject*>* CObject::FindObjectsByType(CType* type) noexcept {
     return func(type,0,0);
 }
 
-CObject* CObject::FindObjectOfType(CType* type) noexcept {
-    CArray<CObject*>* pArr = CObject::FindObjectsOfType(type);
+CObject* CObject::FindObjectOfType(CType* type, bool includeInactive) noexcept {
+    CArray<CObject*>* pArr = CObject::FindObjectsOfType(type, includeInactive);
     if(pArr != NULL) {
         if(pArr->isValid()) {
             return pArr->Get(0);

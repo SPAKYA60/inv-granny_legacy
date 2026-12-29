@@ -17,6 +17,8 @@
 #include <EGL/egl.h>
 #include <sys/prctl.h>
 
+#include "../../features/visuals/esp.hpp"
+
 #include "../../sdk/il2cpp/il2cpp-api.h"
 
 #include "../../../includes/and64inlinehook/And64InlineHook.hpp"
@@ -71,6 +73,7 @@ void INV::Render::onPostRender() {
 
     //TestMenu();
     INV::Menu::onRender();
+    INV::Features::Visuals::ESP::onRender();
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

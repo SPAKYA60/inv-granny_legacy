@@ -18,12 +18,20 @@
 
 static bool _tInitted{};
 
+namespace INV::Hooking::Game {
+    void* pLateUpdateObj;
+    void* pLateUpdateObjOld;
+
+    void* pUpdateObj;
+}
+
 decltype(INV::Hooking::o::Engine::GetTouchCount) INV::Hooking::o::Engine::GetTouchCount = NULL;
 decltype(INV::Hooking::o::Engine::rayCast)       INV::Hooking::o::Engine::rayCast = NULL;
 decltype(INV::Hooking::o::Engine::onPostRender)  INV::Hooking::o::Engine::onPostRender = NULL;
 
 decltype(INV::Hooking::o::Game::BackdoorManageUpdate) INV::Hooking::o::Game::BackdoorManageUpdate = NULL;
 decltype(INV::Hooking::o::Game::HandLateUpdate) INV::Hooking::o::Game::HandLateUpdate = NULL;
+decltype(INV::Hooking::o::Game::SeedManager_Start) INV::Hooking::o::Game::SeedManager_Start = NULL;
 
 void INV::Hooking::vmthook(VirtualInvokeData* pData, void* hk, void** origin) noexcept {
     *origin = (void*)pData->method->methodPointer;
@@ -57,10 +65,25 @@ bool INV::Hooking::vmthook(Il2CppClass* pClass, const char* const& szMethodName,
 
 void INV::Hooking::Init() {
     INV::Hooking::Engine::Init();
+    INV::Hooking::Game::HookInitGameFunctions();
 }
 
 void INV::Hooking::Engine::Init() {
     *(void**)(offsets::libs::lpIl2CppBase + offsets::il2cpp::touches) = (void*)&INV::Hooking::Engine::GetTouchCount;
+}
+
+void INV::Hooking::Game::HookInitGameFunctions() noexcept {
+    //void* bufSeedManager_Start = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
+    //    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+    //while (true) {
+    //    if ((void*)offsets::game::SeedManager::RVA_Start == nullptr)
+    //        usleep(10);
+    //    else
+    //        break;
+    //}
+
+    //o::Game::SeedManager_Start = (decltype(o::Game::SeedManager_Start))A64HookFunctionV((void*)offsets::game::SeedManager::RVA_Start, (void*)&SeedManager_Start, bufSeedManager_Start, 0x1000);
 }
 
 void INV::Hooking::Game::HookGameFunctions() noexcept {
@@ -90,7 +113,11 @@ void INV::Hooking::Engine::onPostRender() noexcept {
 }
 
 void INV::Hooking::Game::Update(void* _this) noexcept {
-    LOGI("update");
+    if (!pUpdateObj)
+        pUpdateObj = _this;
+
+    if (pUpdateObj != _this)
+        return;
 
     INV::Features::Update(_this);
 
@@ -98,11 +125,27 @@ void INV::Hooking::Game::Update(void* _this) noexcept {
 }
 
 void INV::Hooking::Game::LateUpdate(void* _this) noexcept {
-    LOGI("late update");
+    if (!pLateUpdateObj)
+        pLateUpdateObj = _this;
+
+    if (pLateUpdateObj != _this) {
+        pLateUpdateObj = CObject::FindObjectOfType(CType::Find(oxorany("FollowHand, Assembly-CSharp.dll")), false);
+        return;
+    }
 
     INV::Features::LateUpdate(_this);
+    CCamera::UpdateMatrix();
 
     o::Game::HandLateUpdate(_this);
+}
+
+void INV::Hooking::Game::SeedManager_Start(CSeedManager* _this) noexcept {
+    LOGI("SeedManager_Start");
+
+    CSeedManager::pSeedManager = _this;
+    LOGI("%p", _this);
+
+    o::Game::SeedManager_Start(_this);
 }
 
 int32_t INV::Hooking::Engine::GetTouchCount() noexcept {

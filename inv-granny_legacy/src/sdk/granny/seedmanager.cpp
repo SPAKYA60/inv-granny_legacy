@@ -2,8 +2,10 @@
 
 #include "../il2cpp/il2cpp-api.h"
 
+CSeedManager* CSeedManager::pSeedManager{};
+
 CSeedManager* CSeedManager::GetSeedManager() {
-	return (CSeedManager*)CObject::FindObjectOfType(CType::Find(oxorany("SeedManager, Assembly-CSharp.dll")));
+	return (CSeedManager*)CObject::FindObjectOfType(CType::Find(oxorany("SeedManager, Assembly-CSharp.dll")), true);
 }
 
 CItemSeedData* CSeedManager::GetItem(CString* itemName) {

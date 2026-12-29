@@ -9,15 +9,16 @@ public:
 
 	struct settings_t {
 		struct visuals_t {
-			bool bAspectRatio = false;
+			bool  bAspectRatio = false;
 			float fOriginalAspectRatio = 0;
 			float fAspectRatio = 1.f;
+			bool  bESP_items_enabled;
 		} visuals;
 
 		struct misc_t {
 			bool    bItemGive = false;
-			bool    bNoclip = false;
 			int32_t iItemSetterSelected = 0;
+			bool    bNoclip = false;
 		} misc;
 	} data;
 

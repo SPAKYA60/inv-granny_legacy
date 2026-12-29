@@ -8,6 +8,14 @@ float CCamera::s_fOldAspect{};
 Matrix4x4 CCamera::s_viewMatrix{};
 Matrix4x4 CCamera::s_projMatrix{};
 
+void CCamera::UpdateMatrix() noexcept {
+    CCamera* pCamera = GetCurrent();
+    if (pCamera != nullptr) {
+        CCamera::s_viewMatrix = pCamera->GetViewMatrix();
+        CCamera::s_projMatrix = pCamera->GetProjectionMatrix();
+    }
+}
+
 float CCamera::GetFOV() const noexcept {
     static float(*func)(const CCamera*);
     if(func == NULL)

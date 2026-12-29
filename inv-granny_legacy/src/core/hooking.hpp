@@ -5,6 +5,8 @@
 #include "../sdk/unity/common/ray.hpp"
 #include "../sdk/unity/common/touch.hpp"
 
+#include "../sdk/granny/seedmanager.hpp"
+
 namespace INV::Hooking {
 	void Init();
 
@@ -21,6 +23,7 @@ namespace INV::Hooking {
 		namespace Game {
 			extern void (*BackdoorManageUpdate)(void* _this);
 			extern void (*HandLateUpdate)(void* _this);
+			extern void (*SeedManager_Start)(CSeedManager* _this);
 		}
 	}
 
@@ -34,8 +37,15 @@ namespace INV::Hooking {
 	}
 
 	namespace Game {
+		extern void* pLateUpdateObj;
+		extern void* pLateUpdateObjOld;
+
+		extern void* pUpdateObj;
+
+		void HookInitGameFunctions() noexcept;
 		void HookGameFunctions() noexcept;
 
+		void SeedManager_Start(CSeedManager* _this) noexcept;
 		void Update(void* _this) noexcept;
 		void LateUpdate(void* _this) noexcept;
 	}

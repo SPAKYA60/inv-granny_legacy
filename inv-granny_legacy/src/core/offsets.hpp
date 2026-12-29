@@ -12,12 +12,9 @@ namespace offsets {
 	}
 
 	namespace game {
-		namespace PlayerManager {
-
+		namespace SeedManager {
+			constexpr unsigned long long RVA_Start = 0x996018;
 		}
-		//namespace PlayerController {
-		//
-		//}
 	}
 
 	namespace engine {

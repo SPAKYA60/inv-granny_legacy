@@ -117,7 +117,7 @@ void CPage::renderVisuals() {
 }
 
 void CPage::renderVisualsItemsPage() noexcept {
-	ImGui::Text(oxorany("items"));
+	ImGui::Checkbox(oxorany("items esp"), &INV::Config.data.visuals.bESP_items_enabled);
 }
 
 void CPage::renderVisualsEnemyPage() noexcept {
