@@ -99,19 +99,6 @@ vec3_t CCamera::WorldToScreen(const vec3_t& vecOrigin) noexcept {
     };
 }
 
-//vec3_t CCamera::w2s_clamped(const vec3_t& vecOrigin) noexcept {
-//    vec3_t ret{};
-//    if(g->vars->game.mainCamera != NULL) {
-//        const vec3_t vecCamera = g->vars->game.mainCamera->getTransform()->getPosition();
-//        const vec3_t vecForward = g->vars->game.mainCamera->getTransform()->getForward();
-//        const vec3_t vecDelta = vecOrigin - vecCamera;
-//        const float fDot = vecForward.dot(vecDelta);
-//        const vec3_t vecClamped = fDot <= 0 ? vecCamera + (vecDelta - (vecForward * fDot * 1.01f)) : vecOrigin;
-//        ret = g->vars->game.mainCamera->w2s(vecClamped);
-//    }
-//    return ret;
-//}
-
 camera_clear_flags CCamera::GetFlags() const noexcept {
     static camera_clear_flags(*func)(const CCamera*);
     if(func == NULL)
