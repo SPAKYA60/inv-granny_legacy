@@ -107,7 +107,7 @@ vec3_t CCamera::WorldToScreen_clamped(const vec3_t& vecOrigin) noexcept {
     
     if (pCamera != nullptr) {
         const vec3_t vecCamera = pCamera->GetTransform()->GetPosition();
-        const vec3_t vecForward = pCamera->GetTransform()->GetPosition();
+        const vec3_t vecForward = pCamera->GetTransform()->GetForward();
         const vec3_t vecDelta = vecOrigin - vecCamera;
         const float fDot = vecForward.dot(vecDelta);
         const vec3_t vecClamped = fDot <= 0 ? vecCamera + (vecDelta - (vecForward * fDot * 1.01f)) : vecOrigin;

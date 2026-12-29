@@ -19,7 +19,7 @@ void INV::Features::Visuals::ESP::LateUpdate(void* _this) noexcept {
 			if (pData != nullptr) {
 				CESPItemObject item;
 				item.pItem = pData;
-				item.pos = CCamera::WorldToScreen(pDataGO->GetTransform()->GetPosition());
+				item.pos = CCamera::WorldToScreen_clamped(pDataGO->GetTransform()->GetPosition());
 				items.emplace_back(item);
 
 				//LOGI("Find item - %s", item.pItem->itemName->ToUTF8().c_str());
