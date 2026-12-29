@@ -259,6 +259,7 @@
     <ClCompile Include="src\sdk\il2cpp\il2cpp-api.cpp" />
     <ClCompile Include="src\sdk\memory\memory.cpp" />
     <ClCompile Include="src\sdk\unity\animator.cpp" />
+    <ClCompile Include="src\sdk\unity\application.cpp" />
     <ClCompile Include="src\sdk\unity\assetbundle.cpp" />
     <ClCompile Include="src\sdk\unity\behaviour.cpp" />
     <ClCompile Include="src\sdk\unity\camera.cpp" />
@@ -324,6 +325,7 @@
     <ClInclude Include="src\sdk\granny\granny.hpp" />
     <ClInclude Include="src\sdk\granny\inventory.hpp" />
     <ClInclude Include="src\sdk\granny\joystick.hpp" />
+    <ClInclude Include="src\sdk\unity\application.hpp" />
     <ClInclude Include="src\sdk\unity\common\key.hpp" />
     <ClInclude Include="src\sdk\granny\mobile.hpp" />
     <ClInclude Include="src\sdk\granny\pickray.hpp" />

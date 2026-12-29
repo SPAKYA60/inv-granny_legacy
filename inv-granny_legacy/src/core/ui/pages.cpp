@@ -6,6 +6,7 @@
 
 #include "../../features/features.hpp"
 #include "../../sdk/granny/inventory.hpp"
+#include "../../sdk/unity/application.hpp"
 
 #include "menu.hpp"
 
@@ -176,4 +177,10 @@ void CPage::renderInfo() {
 	ImGui::Text(oxorany("tg: @reverseasm"));
 	ImGui::Text(oxorany("THIS IS NOT VIBECODE, this was done out of interest."));
 	ImGui::Text(oxorany("i personally believe that vibecoders will replace humans"));
+
+	ImGui::Text("");
+
+	if (ImGui::Button(oxorany("open github"))) {
+		CApplication::OpenURL(oxorany("https://github.com/SPAKYA60/inv-granny_legacy"));
+	}
 }
