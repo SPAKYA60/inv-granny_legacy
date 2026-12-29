@@ -20,6 +20,9 @@ void INV::Features::Visuals::ESP::LateUpdate(void* _this) noexcept {
 				CESPItemObject item;
 				item.pItem = pData;
 				item.pos = CCamera::WorldToScreen_clamped(pDataGO->GetTransform()->GetPosition());
+				if (item.pos != vec3_t{})
+					item.render = true;
+
 				items.emplace_back(item);
 
 				//LOGI("Find item - %s", item.pItem->itemName->ToUTF8().c_str());
@@ -33,7 +36,10 @@ void INV::Features::Visuals::ESP::onRender() noexcept {
 	ImGuiIO& io = ImGui::GetIO();
 
 	for (CESPItemObject item : items) {
-		ImVec2 renderPos = ImVec2(item.pos.x, io.DisplaySize.x - item.pos.y);
+		if (item.render == false)
+			continue;
+
+		ImVec2 renderPos = ImVec2(item.pos.x, item.pos.y);
 
 		pDrawlist->AddRectFilled(ImVec2(renderPos.x - 30,
 			renderPos.y + 10),

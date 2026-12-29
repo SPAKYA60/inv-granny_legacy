@@ -8,7 +8,7 @@ class CESPItemObject {
 public:
 	CItemSeedData* pItem;
 	vec3_t pos{};
-	bool clamped_result{};
+	bool render{};
 };
 
 namespace INV::Features::Visuals::ESP {
