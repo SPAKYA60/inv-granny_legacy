@@ -116,8 +116,10 @@ void INV::Hooking::Game::Update(void* _this) noexcept {
     if (!pUpdateObj)
         pUpdateObj = _this;
 
-    if (pUpdateObj != _this)
+    if (pUpdateObj != _this) {
+        pUpdateObj = CObject::FindObjectOfType(CType::Find(oxorany("BackdoorManage, Assembly-CSharp.dll")), false);
         return;
+    }
 
     INV::Features::Update(_this);
 
