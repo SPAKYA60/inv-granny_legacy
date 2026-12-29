@@ -66,10 +66,13 @@ void INV::Features::Visuals::ESP::onRender() noexcept {
 
 		ImVec2 renderPos = ImVec2(item.pos.x, item.pos.y);
 
-		pDrawlist->AddRectFilled(ImVec2(renderPos.x - 30,
-			renderPos.y + 10),
-			ImVec2(renderPos.x + 30, renderPos.y - 10),
-			IM_COL32(255, 255, 255, 255));
+		pDrawlist->AddRect(
+			ImVec2(renderPos.x - 30, renderPos.y - 10),
+			ImVec2(renderPos.x + 30, renderPos.y + 10),
+			IM_COL32(255, 255, 255, 255),
+			5.f,
+			0,
+			2.5f);
 	}
 
 	items.clear();
