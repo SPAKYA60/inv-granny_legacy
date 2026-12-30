@@ -1,0 +1,1 @@
+local test_cb = menu.Checkbox("test");

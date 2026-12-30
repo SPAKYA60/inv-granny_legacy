@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../../includes/imgui/imgui.h"
+#include <vector>
 
 enum visuals_page_enum {
 	visuals_page_items = 1,

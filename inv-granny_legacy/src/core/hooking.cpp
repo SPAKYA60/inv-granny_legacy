@@ -16,6 +16,8 @@
 
 #include "../../includes/and64inlinehook/And64InlineHook.hpp"
 
+#include "../lua/lua_api.hpp"
+
 static bool _tInitted{};
 
 namespace INV::Hooking::Game {
@@ -163,6 +165,7 @@ int32_t INV::Hooking::Engine::GetTouchCount() noexcept {
 
     if (!_tInitted) {
         INV::GameEntry();
+        INV::LuaAPI::Init();
 
         _tInitted = true;
     }

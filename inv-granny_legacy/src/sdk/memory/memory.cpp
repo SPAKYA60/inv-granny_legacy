@@ -1,7 +1,18 @@
 #include "memory.hpp"
 
 #include <fstream>
-#include <string>
+#include <cstdio>
+#include <sys/stat.h>
+#include <dirent.h>
+
+void memory::mkdirs(std::string path) noexcept {
+    std::string cur;
+    for (char ch : path) {
+        cur.push_back(ch);
+        if (ch == '/' && cur.size() > 1) mkdir(cur.c_str(), 0755);
+    }
+    mkdir(path.c_str(), 0755);
+}
 
 uintptr_t memory::GetLibraryAddress(const char* libName) {
     std::ifstream maps("/proc/self/maps");

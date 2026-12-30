@@ -2,6 +2,8 @@
 #include <string>
 
 namespace INV::Menu {
+	std::vector<CCheckbox> checkboxes;
+
 	CPage pages[8] = {
 		CPage(NULL, "Visuals"),
 		CPage(NULL, "ragebot"),

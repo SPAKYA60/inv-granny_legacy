@@ -170,7 +170,9 @@ void CPage::renderConfig() {
 }
 
 void CPage::renderDebug() {
-
+	for (size_t i = 0; i < INV::Menu::checkboxes.size(); ++i) {
+		ImGui::Checkbox(INV::Menu::checkboxes[i].name.c_str(), &INV::Menu::checkboxes[i].bValue);
+	}
 }
 
 void CPage::renderInfo() {
