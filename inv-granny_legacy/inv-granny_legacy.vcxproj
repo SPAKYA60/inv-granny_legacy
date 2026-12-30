@@ -221,6 +221,7 @@
       <AdditionalDependencies>-llog;-lGLESv3;-landroid;%(AdditionalDependencies)</AdditionalDependencies>
       <LibraryDependencies>GLESv3;EGL;%(LibraryDependencies)</LibraryDependencies>
       <AdditionalOptions>-Wl,-s -Wl,--strip-all -Wl,--exclude-libs,ALL %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalLibraryDirectories>C:\Users\SPAKY\source\repos\inv-granny_legacy\inv-granny_legacy\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -299,6 +300,12 @@
     <ClInclude Include="includes\imgui\imstb_textedit.h" />
     <ClInclude Include="includes\imgui\imstb_truetype.h" />
     <ClInclude Include="includes\json\json.hpp" />
+    <ClInclude Include="includes\luajit\lauxlib.h" />
+    <ClInclude Include="includes\luajit\lua.h" />
+    <ClInclude Include="includes\luajit\lua.hpp" />
+    <ClInclude Include="includes\luajit\luaconf.h" />
+    <ClInclude Include="includes\luajit\luajit.h" />
+    <ClInclude Include="includes\luajit\lualib.h" />
     <ClInclude Include="includes\oxorany\include.h" />
     <ClInclude Include="includes\oxorany\oxorany.h" />
     <ClInclude Include="src\core\config.hpp" />
