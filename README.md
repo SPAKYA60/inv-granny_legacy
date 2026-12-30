@@ -4,8 +4,7 @@ tg: @reverseasm
 
 i personally believe that vibecoders will replace humans
 
->[!IMPORTANT]
->## how to build
+## how to build
 
 1. `git clone https://luajit.org/git/luajit.git`
 2. build and replace `luajit.a` to `inv-granny_legacy/inv-granny_legacy/libs/`
