@@ -11,7 +11,9 @@
 #include "menu.hpp"
 
 int CPage::visuals_page = 1;
+int CPage::legit_page = 1;
 
+//NEED RECODE SUKA
 void CPage::renderVisuals() {
 	if (visuals_page == visuals_page_items) {
 		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
@@ -119,10 +121,26 @@ void CPage::renderVisuals() {
 
 void CPage::renderVisualsItemsPage() noexcept {
 	ImGui::Checkbox(oxorany("items esp"), &INV::Config.data.visuals.bESP_items_enabled);
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_visuals_items) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderVisualsEnemyPage() noexcept {
 	ImGui::Checkbox(oxorany("granny esp"), &INV::Config.data.visuals.bESP_granny_enabled);
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_visuals_enemy) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderVisualsLocalPage() noexcept {
@@ -130,23 +148,125 @@ void CPage::renderVisualsLocalPage() noexcept {
 
 	ImGui::Checkbox(oxorany("Aspect Ratio"), &INV::Config.data.visuals.bAspectRatio);
 	ImGui::SliderFloat(oxorany("Aspect Ratio slider"), &INV::Config.data.visuals.fAspectRatio, 0.3f, 12.f, oxorany("%.1f"));
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_visuals_local) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderVisualsWorldPage() noexcept {
 	ImGui::Text(oxorany("world"));
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_visuals_world) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 
 void CPage::renderRagebot() {
+	ImGui::Text(oxorany("ragebot.main"));
 
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_ragebot_aimbot) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderMatch() {
+	ImGui::Text(oxorany("match"));
 
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_match) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderLegitbot() {
+	if (legit_page == legit_page_aimbot) {
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavCursor, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+	}
+	else {
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavCursor, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+	}
 
+	bool buttonAimbot = ImGui::Button(oxorany("Aimbot"), ImVec2(125, 33));
+	ImGui::SameLine(0, 50.f);
+
+	ImGui::PopStyleColor(5);
+
+	if (legit_page == legit_page_triggerbot) {
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavCursor, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+	}
+	else {
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavCursor, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_NavHighlight, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+	}
+
+	bool buttonTriggerbot = ImGui::Button(oxorany("triggerbot"), ImVec2(125, 33));
+	ImGui::SameLine(0, 50.f);
+
+	if (buttonAimbot || legit_page == legit_page_aimbot) {
+		legit_page = legit_page_aimbot;
+		renderLegitbotAimbot();
+	}
+
+	if (buttonTriggerbot || legit_page == legit_page_triggerbot) {
+		legit_page = legit_page_triggerbot;
+		renderLegitbotTriggerbot();
+	}
+}
+
+void CPage::renderLegitbotAimbot() noexcept {
+	ImGui::Text(oxorany("legitbot.aimbot"));
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_legitbot_aimbot) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
+}
+
+void CPage::renderLegitbotTriggerbot() noexcept {
+	ImGui::Text(oxorany("legitbot.triggerbot"));
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_legitbot_triggerbot) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderMisc() {
@@ -166,12 +286,22 @@ void CPage::renderMisc() {
 }
 
 void CPage::renderConfig() {
-	
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_config) {
+			INV::Menu::Draw(menu_item);
+		}
+	}
 }
 
 void CPage::renderDebug() {
-	for (size_t i = 0; i < INV::Menu::checkboxes.size(); ++i) {
-		ImGui::Checkbox(INV::Menu::checkboxes[i].name.c_str(), &INV::Menu::checkboxes[i].bValue);
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_debug) {
+			INV::Menu::Draw(menu_item);
+		}
 	}
 }
 
@@ -184,5 +314,13 @@ void CPage::renderInfo() {
 
 	if (ImGui::Button(oxorany("open github"))) {
 		CApplication::OpenURL(oxorany("https://github.com/SPAKYA60/inv-granny_legacy"));
+	}
+
+	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
+		CMenuItem menu_item = INV::Menu::menu_items[i];
+
+		if (menu_item.tab == menu_tab_id_info) {
+			INV::Menu::Draw(menu_item);
+		}
 	}
 }

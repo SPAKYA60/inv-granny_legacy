@@ -9,8 +9,8 @@ void INV::LuaAPI::il2cpp::Init(lua_State* luaState) noexcept {
 	lua_setfield(luaState, -2, "get_class");
 	lua_pushcfunction(luaState, get_method);
 	lua_setfield(luaState, -2, "get_method");
-	//lua_pushcfunction(luaState, call_method);
-	//lua_setfield(luaState, -2, "call_method");
+	lua_pushcfunction(luaState, get_method_ptr);
+	lua_setfield(luaState, -2, "get_method_ptr");
 
 	lua_setglobal(luaState, "il2cpp");
 }
@@ -38,7 +38,7 @@ int INV::LuaAPI::il2cpp::get_method(lua_State* luaState) {
 
 	MethodInfo* pMethod = ::il2cpp::GetMethod(pClass, name, args);
 
-	if (pMethod)
+	if (pMethod != nullptr)
 		lua_pushlightuserdata(luaState, pMethod);
 	else
 		lua_pushnil(luaState);
@@ -46,9 +46,14 @@ int INV::LuaAPI::il2cpp::get_method(lua_State* luaState) {
 	return 1;
 }
 
-//int INV::LuaAPI::il2cpp::call_method(lua_State* luaState) {
-//	luaL_checktype(luaState, 1, LUA_TLIGHTUSERDATA);
-//	MethodInfo* pClass = static_cast<Il2CppClass*>(lua_touserdata(luaState, 1));
-//
-//
-//}
+int INV::LuaAPI::il2cpp::get_method_ptr(lua_State* luaState) { // void* mptr = il2cpp.get_method_ptr(void* method_info)
+	luaL_checktype(luaState, 1, LUA_TLIGHTUSERDATA);
+	MethodInfo* pMethod = static_cast<MethodInfo*>(lua_touserdata(luaState, 1));
+
+	if (pMethod != nullptr)
+		lua_pushlightuserdata(luaState, (void*)pMethod->methodPointer);
+	else
+		lua_pushnil(luaState);
+
+	return 1;
+}

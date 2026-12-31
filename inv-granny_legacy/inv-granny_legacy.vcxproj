@@ -252,6 +252,7 @@
     <ClCompile Include="src\lua\lua_event.cpp" />
     <ClCompile Include="src\lua\lua_il2cpp.cpp" />
     <ClCompile Include="src\lua\lua_api.cpp" />
+    <ClCompile Include="src\lua\lua_log.cpp" />
     <ClCompile Include="src\lua\lua_menu.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sdk\granny\enemy.cpp" />
@@ -330,6 +331,7 @@
     <ClInclude Include="src\lua\lua_event.hpp" />
     <ClInclude Include="src\lua\lua_il2cpp.hpp" />
     <ClInclude Include="src\lua\lua_api.hpp" />
+    <ClInclude Include="src\lua\lua_log.hpp" />
     <ClInclude Include="src\lua\lua_menu.hpp" />
     <ClInclude Include="src\sdk\granny\bonecontroller.hpp" />
     <ClInclude Include="src\sdk\granny\days.hpp" />

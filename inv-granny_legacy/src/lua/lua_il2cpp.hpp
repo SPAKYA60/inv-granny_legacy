@@ -7,5 +7,5 @@ namespace INV::LuaAPI::il2cpp {
 
 	int get_class(lua_State* luaState);
 	int get_method(lua_State* luaState);
-	int call_method(lua_State* luaState);
+	int get_method_ptr(lua_State* luaState);
 }

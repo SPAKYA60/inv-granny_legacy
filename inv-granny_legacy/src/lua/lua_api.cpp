@@ -9,6 +9,7 @@
 
 #include "lua_event.hpp"
 #include "lua_il2cpp.hpp"
+#include "lua_log.hpp"
 #include "lua_menu.hpp"
 
 namespace INV::LuaAPI {
@@ -32,6 +33,7 @@ void INV::LuaAPI::Init() noexcept {
 
     event::Init(luaState);
     il2cpp::Init(luaState);
+    log::Init(luaState);
     menu::Init(luaState);
 
     const std::string strDirectory = GetModsDirectory();

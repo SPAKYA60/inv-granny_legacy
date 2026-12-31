@@ -17,6 +17,7 @@
 #include "../../includes/and64inlinehook/And64InlineHook.hpp"
 
 #include "../lua/lua_api.hpp"
+#include "../lua/lua_event.hpp"
 
 static bool _tInitted{};
 
@@ -123,6 +124,9 @@ void INV::Hooking::Game::Update(void* _this) noexcept {
         return;
     }
 
+    LOGI("updatec");
+    
+    INV::LuaAPI::event::Fire(INV::LuaAPI::luaState, oxorany("update"));
     INV::Features::Update(_this);
 
     o::Game::BackdoorManageUpdate(_this);
@@ -137,6 +141,9 @@ void INV::Hooking::Game::LateUpdate(void* _this) noexcept {
         return;
     }
 
+    LOGI("lateupdatec");
+
+    INV::LuaAPI::event::Fire(INV::LuaAPI::luaState, oxorany("lateupdate"));
     INV::Features::LateUpdate(_this);
     CCamera::UpdateMatrix();
 

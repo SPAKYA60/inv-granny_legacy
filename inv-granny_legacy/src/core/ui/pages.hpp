@@ -10,6 +10,11 @@ enum visuals_page_enum {
 	visuals_page_world = 4,
 };
 
+enum legit_page_enum {
+	legit_page_aimbot = 1,
+	legit_page_triggerbot = 2,
+};
+
 class CPage {
 public:
 	bool* pVar;
@@ -33,7 +38,10 @@ public:
 	
 	static void renderMatch();
 	
+	static int legit_page;
 	static void renderLegitbot();
+	static void renderLegitbotAimbot() noexcept;
+	static void renderLegitbotTriggerbot() noexcept;
 	
 	static void renderMisc();
 	

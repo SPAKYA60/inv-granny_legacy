@@ -12,4 +12,4 @@ i personally believe that vibecoders will replace humans
 4. `./loader/src/build.bat` (if you using `x86_64 loader`)
 
 >[!NOTE]
->you can add checkboxes only in debug page (lua)
+>you can add checkboxes only in debug page (lua) (test time)

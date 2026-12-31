@@ -1,9 +1,8 @@
 #include "menu.hpp"
 #include <string>
+#include "../../../includes/oxorany/include.h"
 
 namespace INV::Menu {
-	std::vector<CCheckbox> checkboxes;
-
 	CPage pages[8] = {
 		CPage(NULL, "Visuals"),
 		CPage(NULL, "ragebot"),
@@ -14,6 +13,8 @@ namespace INV::Menu {
 		CPage(NULL, "debug"),
 		CPage(NULL, "info"),
 	};
+
+	std::vector<CMenuItem> menu_items;
 
 	bool bMenuOpen = true;
 	size_t curPage = 0;
@@ -112,7 +113,7 @@ void INV::Menu::renderStrip() {
 }
 
 void INV::Menu::renderLabel() {
-	const char* title = "inverseHack";
+	const char* title = oxorany("inverseHack");
 	float titleWidth = ImGui::CalcTextSize(title).x;
 	float windowWidth = ImGui::GetWindowWidth();
 
@@ -176,4 +177,47 @@ void INV::Menu::renderPages() {
 		}
 	}
 	ImGui::EndChild();
+}
+
+size_t INV::Menu::AddItem(CMenuItem menu_item) {
+	menu_items.push_back(menu_item);
+	return menu_items.size() - 1;
+}
+
+void INV::Menu::Draw(CMenuItem menu_item) noexcept {
+	if (menu_item.type == menu_item_type_text)
+		ImGui::Text(menu_item.text_data.text);
+	else if (menu_item.type == menu_item_type_checkbox)
+		ImGui::Checkbox(menu_item.checkbox_data.name, &menu_item.checkbox_data.bValue);
+	else if (menu_item.type == menu_item_type_floatslider)
+		ImGui::SliderFloat(menu_item.floatslider_data.name, &menu_item.floatslider_data.current, menu_item.floatslider_data.fMin, menu_item.floatslider_data.fMax, menu_item.floatslider_data.format);
+}
+
+menu_tab_id INV::Menu::GetTab(const char* tabName) noexcept {
+	if (strcmp("visuals_items", tabName) == 0)
+		return menu_tab_id_visuals_items;
+	else if (strcmp("visuals_enemy", tabName) == 0)
+		return menu_tab_id_visuals_enemy;
+	else if (strcmp("visuals_local", tabName) == 0)
+		return menu_tab_id_visuals_local;
+	else if (strcmp("visuals_world", tabName) == 0)
+		return menu_tab_id_visuals_world;
+	else if (strcmp("ragebot_aimbot", tabName) == 0)
+		return menu_tab_id_ragebot_aimbot;
+	else if (strcmp("match", tabName) == 0)
+		return menu_tab_id_match;
+	else if (strcmp("legitbot_aimbot", tabName) == 0)
+		return menu_tab_id_legitbot_aimbot;
+	else if (strcmp("legitbot_triggerbot", tabName) == 0)
+		return menu_tab_id_legitbot_triggerbot;
+	else if (strcmp("misc", tabName) == 0)
+		return menu_tab_id_misc;
+	else if (strcmp("config", tabName) == 0)
+		return menu_tab_id_config;
+	else if (strcmp("debug", tabName) == 0)
+		return menu_tab_id_debug;
+	else if (strcmp("info", tabName) == 0)
+		return menu_tab_id_info;
+	else
+		return menu_tab_id_fail;
 }
