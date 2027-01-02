@@ -10,4 +10,6 @@
 namespace INV::Features {
 	void Update(void* _this) noexcept;
 	void LateUpdate(void* _this) noexcept;
+	bool HandleVerticalMovement(CMobileFPS* _this) noexcept;
+	bool FallingHolderUpdate(CFallingHolder* _this) noexcept;
 }

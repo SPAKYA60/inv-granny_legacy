@@ -30,20 +30,20 @@ public:
 	menu_tab_id tab;
 
 	struct checkbox_data_t {
-		const char* name;
+		std::string name;
 		bool bValue;
 	} checkbox_data;
 
 	struct floatslider_data_t {
-		const char* name;
+		std::string name;
 		float fMin;
 		float fMax;
 		float current;
-		const char* format;
+		std::string format;
 	} floatslider_data;
 
 	struct text_data_t {
-		const char* text;
+		std::string text;
 	} text_data;
 };
 
@@ -64,7 +64,7 @@ namespace INV::Menu {
 	void renderLabel();
 	void renderPages();
 
-	size_t AddItem(CMenuItem menu_item);
-	void Draw(CMenuItem menu_item) noexcept;
+	size_t AddItem(CMenuItem& menu_item);
+	void Draw(CMenuItem& menu_item) noexcept;
 	menu_tab_id GetTab(const char* tabName) noexcept;
 }

@@ -123,7 +123,7 @@ void CPage::renderVisualsItemsPage() noexcept {
 	ImGui::Checkbox(oxorany("items esp"), &INV::Config.data.visuals.bESP_items_enabled);
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_visuals_items) {
 			INV::Menu::Draw(menu_item);
@@ -135,7 +135,7 @@ void CPage::renderVisualsEnemyPage() noexcept {
 	ImGui::Checkbox(oxorany("granny esp"), &INV::Config.data.visuals.bESP_granny_enabled);
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_visuals_enemy) {
 			INV::Menu::Draw(menu_item);
@@ -150,7 +150,7 @@ void CPage::renderVisualsLocalPage() noexcept {
 	ImGui::SliderFloat(oxorany("Aspect Ratio slider"), &INV::Config.data.visuals.fAspectRatio, 0.3f, 12.f, oxorany("%.1f"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_visuals_local) {
 			INV::Menu::Draw(menu_item);
@@ -162,7 +162,7 @@ void CPage::renderVisualsWorldPage() noexcept {
 	ImGui::Text(oxorany("world"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_visuals_world) {
 			INV::Menu::Draw(menu_item);
@@ -175,7 +175,7 @@ void CPage::renderRagebot() {
 	ImGui::Text(oxorany("ragebot.main"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_ragebot_aimbot) {
 			INV::Menu::Draw(menu_item);
@@ -187,7 +187,7 @@ void CPage::renderMatch() {
 	ImGui::Text(oxorany("match"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_match) {
 			INV::Menu::Draw(menu_item);
@@ -249,7 +249,7 @@ void CPage::renderLegitbotAimbot() noexcept {
 	ImGui::Text(oxorany("legitbot.aimbot"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_legitbot_aimbot) {
 			INV::Menu::Draw(menu_item);
@@ -261,7 +261,7 @@ void CPage::renderLegitbotTriggerbot() noexcept {
 	ImGui::Text(oxorany("legitbot.triggerbot"));
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_legitbot_triggerbot) {
 			INV::Menu::Draw(menu_item);
@@ -287,7 +287,7 @@ void CPage::renderMisc() {
 
 void CPage::renderConfig() {
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_config) {
 			INV::Menu::Draw(menu_item);
@@ -297,7 +297,7 @@ void CPage::renderConfig() {
 
 void CPage::renderDebug() {
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_debug) {
 			INV::Menu::Draw(menu_item);
@@ -317,7 +317,7 @@ void CPage::renderInfo() {
 	}
 
 	for (size_t i = 0; i < INV::Menu::menu_items.size(); ++i) {
-		CMenuItem menu_item = INV::Menu::menu_items[i];
+		CMenuItem& menu_item = INV::Menu::menu_items[i];
 
 		if (menu_item.tab == menu_tab_id_info) {
 			INV::Menu::Draw(menu_item);

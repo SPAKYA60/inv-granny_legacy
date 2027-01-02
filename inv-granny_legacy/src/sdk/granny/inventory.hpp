@@ -2,10 +2,13 @@
 
 #include "../unity/behaviour.hpp"
 #include "../unity/common/audio.hpp"
+#include "../unity/common/list.hpp"
 
 #include "seedmanager.hpp"
 
 extern const char* InventoryItemNames[52];
+
+class CItemDefs;
 
 class CInventory : public CBaseBehaviour {
 public:

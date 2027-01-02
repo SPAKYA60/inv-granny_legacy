@@ -6,6 +6,7 @@
 #include "../../../includes/oxorany/include.h"
 
 #include "../../sdk/granny/followhand.hpp"
+#include "../../sdk/granny/seedmanager.hpp"
 
 namespace INV::Features::Visuals::ESP {
 	std::vector<CESPItemObject> items;
@@ -122,8 +123,8 @@ void INV::Features::Visuals::ESP::render_granny_esp() noexcept {
 		ImVec2 renderHeadPos = ImVec2(enemies.pos_granny_head.x, enemies.pos_granny_head.y);
 
 		pDrawlist->AddRect(
-			ImVec2(renderHeadPos.x - 80, renderHeadPos.y),
-			ImVec2(renderFootPos.x + 80, renderFootPos.y),
+			ImVec2(renderHeadPos.x - ((renderFootPos.y - renderHeadPos.y) * 0.33), renderHeadPos.y),
+			ImVec2(renderFootPos.x + ((renderFootPos.y - renderHeadPos.y) * 0.33), renderFootPos.y),
 			IM_COL32(255, 255, 255, 255),
 			5.f,
 			0,

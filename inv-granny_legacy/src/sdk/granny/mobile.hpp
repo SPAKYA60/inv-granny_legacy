@@ -9,8 +9,10 @@
 
 #include "player.hpp"
 #include "joystick.hpp"
+#include "fallingholder.hpp"
 
 class CPlayerStatus;
+class CFallingHolder;
 
 class CMobileFPS : public CBaseBehaviour {
 public:
@@ -44,7 +46,7 @@ public:
 	CTransform* groundCheck; // 0xA8
 	float groundCheckRadius; // 0xB0
 	void* groundLayerMask; // 0xB4 LayerMask
-	void* FallingHolder; // 0xB8 FallingHolder*
+	CFallingHolder* FallingHolder; // 0xB8 FallingHolder*
 	CPlayerStatus* PS; // 0xC0
 	void* SystemDay; // 0xC8 CDays*
 	void* AtticSpider; // 0xD0 AtticSpider

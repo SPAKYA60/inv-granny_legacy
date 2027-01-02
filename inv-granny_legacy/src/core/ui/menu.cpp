@@ -72,10 +72,20 @@ void INV::Menu::renderMenu() {
 	ImVec2 pos = ImGui::GetWindowPos();
 	ImVec2 size = ImGui::GetWindowSize();
 
+	static int br = 0;
+
+	if (br < 255)
+		br += 10;
+
+	if (br > 255)
+		br = 255;
+
+	//потом
+
 	dl->AddRectFilled(
 		pos,
 		ImVec2(pos.x + size.x, pos.y + size.y),
-		IM_COL32(0, 0, 0, 255),
+		IM_COL32(0, 0, 0, br),
 		12.0f
 	);
 
@@ -109,7 +119,6 @@ void INV::Menu::renderStrip() {
 		ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
 		bMenuOpen = !bMenuOpen;
 	}
-
 }
 
 void INV::Menu::renderLabel() {
@@ -179,18 +188,18 @@ void INV::Menu::renderPages() {
 	ImGui::EndChild();
 }
 
-size_t INV::Menu::AddItem(CMenuItem menu_item) {
+size_t INV::Menu::AddItem(CMenuItem& menu_item) {
 	menu_items.push_back(menu_item);
 	return menu_items.size() - 1;
 }
 
-void INV::Menu::Draw(CMenuItem menu_item) noexcept {
+void INV::Menu::Draw(CMenuItem& menu_item) noexcept {
 	if (menu_item.type == menu_item_type_text)
-		ImGui::Text(menu_item.text_data.text);
+		ImGui::Text(menu_item.text_data.text.c_str());
 	else if (menu_item.type == menu_item_type_checkbox)
-		ImGui::Checkbox(menu_item.checkbox_data.name, &menu_item.checkbox_data.bValue);
+		ImGui::Checkbox(menu_item.checkbox_data.name.c_str(), &menu_item.checkbox_data.bValue);
 	else if (menu_item.type == menu_item_type_floatslider)
-		ImGui::SliderFloat(menu_item.floatslider_data.name, &menu_item.floatslider_data.current, menu_item.floatslider_data.fMin, menu_item.floatslider_data.fMax, menu_item.floatslider_data.format);
+		ImGui::SliderFloat(menu_item.floatslider_data.name.c_str(), &menu_item.floatslider_data.current, menu_item.floatslider_data.fMin, menu_item.floatslider_data.fMax, menu_item.floatslider_data.format.c_str());
 }
 
 menu_tab_id INV::Menu::GetTab(const char* tabName) noexcept {

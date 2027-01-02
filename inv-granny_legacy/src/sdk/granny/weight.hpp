@@ -8,6 +8,8 @@
 
 #include "seedmanager.hpp"
 
+class CItemSeedData;
+
 class CWeightController : public CBaseBehaviour {
 public:
 	float Weight; // 0x20

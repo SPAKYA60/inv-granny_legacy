@@ -5,6 +5,7 @@
 #include "pickray.hpp"
 
 class CPickRay;
+class CPlayerStatus;
 
 class CEscapes : public CBaseBehaviour {
 public:

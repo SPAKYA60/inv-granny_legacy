@@ -35,6 +35,8 @@ decltype(INV::Hooking::o::Engine::onPostRender)  INV::Hooking::o::Engine::onPost
 decltype(INV::Hooking::o::Game::BackdoorManageUpdate) INV::Hooking::o::Game::BackdoorManageUpdate = NULL;
 decltype(INV::Hooking::o::Game::HandLateUpdate) INV::Hooking::o::Game::HandLateUpdate = NULL;
 decltype(INV::Hooking::o::Game::SeedManager_Start) INV::Hooking::o::Game::SeedManager_Start = NULL;
+decltype(INV::Hooking::o::Game::HandleVerticalMovement) INV::Hooking::o::Game::HandleVerticalMovement = NULL;
+decltype(INV::Hooking::o::Game::FallingHolderUpdate) INV::Hooking::o::Game::FallingHolderUpdate = NULL;
 
 void INV::Hooking::vmthook(VirtualInvokeData* pData, void* hk, void** origin) noexcept {
     *origin = (void*)pData->method->methodPointer;
@@ -90,16 +92,24 @@ void INV::Hooking::Game::HookInitGameFunctions() noexcept {
 }
 
 void INV::Hooking::Game::HookGameFunctions() noexcept {
-    MethodInfo* pUpdate      = il2cpp::GetMethod(il2cpp::GetClass(oxorany("BackdoorManage"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("Update"), 0);
-    MethodInfo* pLateUpdate  = il2cpp::GetMethod(il2cpp::GetClass(oxorany("FollowHand"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("LateUpdate"), 0);
+    MethodInfo* pUpdate                 = il2cpp::GetMethod(il2cpp::GetClass(oxorany("BackdoorManage"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("Update"), 0);
+    MethodInfo* pLateUpdate             = il2cpp::GetMethod(il2cpp::GetClass(oxorany("FollowHand"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("LateUpdate"), 0);
+    MethodInfo* pHandleVerticalMovement = il2cpp::GetMethod(il2cpp::GetClass(oxorany("MobileFPS"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("HandleVerticalMovement"), 0);
+    MethodInfo* pFallingHolderUpdate    = il2cpp::GetMethod(il2cpp::GetClass(oxorany("FallingHolder"), oxorany(""), oxorany("Assembly-CSharp.dll")), oxorany("Update"), 0);
 
     void* bufLateUpdate = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     void* bufUpdate = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    void* bufHandleVerticalMovement = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
+        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    void* bufFallingHolderUpdate = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
+        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 
     o::Game::BackdoorManageUpdate = (decltype(o::Game::BackdoorManageUpdate))A64HookFunctionV((void*)pUpdate->methodPointer, (void*)&Update, bufUpdate, 0x1000);
     o::Game::HandLateUpdate = (decltype(o::Game::HandLateUpdate))A64HookFunctionV((void*)pLateUpdate->methodPointer, (void*)&LateUpdate, bufLateUpdate, 0x1000);
+    o::Game::HandleVerticalMovement = (decltype(o::Game::HandleVerticalMovement))A64HookFunctionV((void*)pHandleVerticalMovement->methodPointer, (void*)&HandleVerticalMovement, bufHandleVerticalMovement, 0x1000);
+    o::Game::FallingHolderUpdate = (decltype(o::Game::FallingHolderUpdate))A64HookFunctionV((void*)pFallingHolderUpdate->methodPointer, (void*)&FallingHolderUpdate, bufFallingHolderUpdate, 0x1000);
 }
 
 void INV::Hooking::Engine::InitRender() {
@@ -157,6 +167,24 @@ void INV::Hooking::Game::SeedManager_Start(CSeedManager* _this) noexcept {
     LOGI("%p", _this);
 
     o::Game::SeedManager_Start(_this);
+}
+
+void INV::Hooking::Game::HandleVerticalMovement(CMobileFPS* _this) noexcept {
+    bool result = INV::Features::HandleVerticalMovement(_this);
+
+    if (result)
+        o::Game::HandleVerticalMovement(_this);
+    else
+        return;
+}
+
+void INV::Hooking::Game::FallingHolderUpdate(CFallingHolder* _this) noexcept {
+    bool result = INV::Features::FallingHolderUpdate(_this);
+
+    if (result)
+        o::Game::FallingHolderUpdate(_this);
+    else
+        return;
 }
 
 int32_t INV::Hooking::Engine::GetTouchCount() noexcept {

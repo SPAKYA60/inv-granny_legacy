@@ -20,3 +20,21 @@ void INV::Features::Update(void* _this) noexcept {
 
 	INV::LuaAPI::event::Fire(INV::LuaAPI::luaState, oxorany("post_update"));
 }
+
+bool INV::Features::HandleVerticalMovement(CMobileFPS* _this) noexcept { //if return false = return and not execute game function
+	bool bNoclipResult = Misc::Noclip::HandleVerticalMovement(_this);
+
+	if (bNoclipResult)
+		return true;
+	else
+		return false;
+}
+
+bool INV::Features::FallingHolderUpdate(CFallingHolder* _this) noexcept { //if return false = return and not execute game function
+	bool bNoclipResult = Misc::Noclip::FallingHolderUpdate(_this);
+
+	if (bNoclipResult)
+		return true;
+	else
+		return false;
+}

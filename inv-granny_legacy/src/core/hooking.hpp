@@ -24,6 +24,8 @@ namespace INV::Hooking {
 			extern void (*BackdoorManageUpdate)(void* _this);
 			extern void (*HandLateUpdate)(void* _this);
 			extern void (*SeedManager_Start)(CSeedManager* _this);
+			extern void (*HandleVerticalMovement)(CMobileFPS* _this);
+			extern void (*FallingHolderUpdate)(CFallingHolder* _this);
 		}
 	}
 
@@ -48,5 +50,7 @@ namespace INV::Hooking {
 		void SeedManager_Start(CSeedManager* _this) noexcept;
 		void Update(void* _this) noexcept;
 		void LateUpdate(void* _this) noexcept;
+		void HandleVerticalMovement(CMobileFPS* _this) noexcept;
+		void FallingHolderUpdate(CFallingHolder* _this) noexcept;
 	}
 }

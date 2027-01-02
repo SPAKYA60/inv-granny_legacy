@@ -12,6 +12,8 @@
 #include "lua_log.hpp"
 #include "lua_menu.hpp"
 
+#include "granny/lua_granny_sdk.hpp"
+
 namespace INV::LuaAPI {
 	lua_State* luaState;
 }
@@ -35,6 +37,8 @@ void INV::LuaAPI::Init() noexcept {
     il2cpp::Init(luaState);
     log::Init(luaState);
     menu::Init(luaState);
+
+    Granny::Init(luaState);
 
     const std::string strDirectory = GetModsDirectory();
     DIR* directory = opendir(strDirectory.c_str());

@@ -249,6 +249,8 @@
     <ClCompile Include="src\features\misc\noclip.cpp" />
     <ClCompile Include="src\features\misc\money.cpp" />
     <ClCompile Include="src\features\visuals\esp.cpp" />
+    <ClCompile Include="src\lua\granny\lua_granny_granny.cpp" />
+    <ClCompile Include="src\lua\granny\lua_granny_sdk.cpp" />
     <ClCompile Include="src\lua\lua_event.cpp" />
     <ClCompile Include="src\lua\lua_il2cpp.cpp" />
     <ClCompile Include="src\lua\lua_api.cpp" />
@@ -328,6 +330,8 @@
     <ClInclude Include="src\features\misc\noclip.hpp" />
     <ClInclude Include="src\features\misc\money.hpp" />
     <ClInclude Include="src\features\visuals\esp.hpp" />
+    <ClInclude Include="src\lua\granny\lua_granny_granny.hpp" />
+    <ClInclude Include="src\lua\granny\lua_granny_sdk.hpp" />
     <ClInclude Include="src\lua\lua_event.hpp" />
     <ClInclude Include="src\lua\lua_il2cpp.hpp" />
     <ClInclude Include="src\lua\lua_api.hpp" />
@@ -337,6 +341,7 @@
     <ClInclude Include="src\sdk\granny\days.hpp" />
     <ClInclude Include="src\sdk\granny\enemy.hpp" />
     <ClInclude Include="src\sdk\granny\escapes.hpp" />
+    <ClInclude Include="src\sdk\granny\fallingholder.hpp" />
     <ClInclude Include="src\sdk\granny\followhand.hpp" />
     <ClInclude Include="src\sdk\granny\grandpa.hpp" />
     <ClInclude Include="src\sdk\granny\granny.hpp" />

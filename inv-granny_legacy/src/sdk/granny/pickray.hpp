@@ -17,6 +17,7 @@
 #include "inventory.hpp"
 
 class CEscapes;
+class CInventory;
 
 class CPickRay : CBaseBehaviour {
 public:
